@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWER WOMAN - Trasformazione Totale</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-pink: #FF006E;
+            --neon-purple: #8338EC;
+            --neon-blue: #3A86FF;
+            --neon-orange: #FB5607;
+            --neon-yellow: #FFBE0B;
+            --dark-bg: #0a0e27;
+            --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            --success: #00F5A0;
+            --danger: #FF006E;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 110, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(131, 56, 236, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(58, 134, 255, 0.2) 0%, transparent 40%);
+            animation: backgroundPulse 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.1) rotate(120deg); }
+            66% { transform: scale(0.9) rotate(240deg); }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            to {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* HERO HEADER */
+        .hero-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 0, 110, 0.1), 
+                transparent, 
+                rgba(131, 56, 236, 0.1),
+                transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5em;
+            background: linear-gradient(45deg, #FF006E, #8338EC, #3A86FF, #00F5A0);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .power-quote {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
+            border-left: 5px solid;
+            border-image: linear-gradient(45deg, #FF006E, #8338EC) 1;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: floatQuote 6s ease-in-out infinite;
+        }
+
+        @keyframes floatQuote {
+            0%, 100% { transform: translateY(0) rotateX(0); }
+            50% { transform: translateY(-10px) rotateX(2deg); }
+        }
+
+        .quote-text {
+            font-size: 1.6em;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #FF006E, #8338EC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* STATISTICS DASHBOARD */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 0, 110, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 0, 110, 0.3);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #FF006E, #8338EC, #3A86FF);
+            animation: scanline 2s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stat-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4em;
+            background: linear-gradient(45deg, #FF006E, #8338EC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* WEEKLY OBJECTIVES TRACKER */
+        .objectives-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .objectives-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .objectives-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3em;
+            background: linear-gradient(45deg, #FFBE0B, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .week-progress {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .circular-progress {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .activity-tracker {
+            margin-top: 30px;
+        }
+
+        .activity-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .activity-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .activity-icon {
+            font-size: 1.5em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .activity-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .activity-counter {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8em;
+            color: #00F5A0;
+        }
+
+        .activity-goal {
+            opacity: 0.7;
+            font-size: 1.2em;
+        }
+
+        .activity-progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .activity-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF006E, #8338EC, #3A86FF);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmerProgress 2s linear infinite;
+        }
+
+        @keyframes shimmerProgress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .activity-days {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .day-slot {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-slot:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: #FF006E;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+        }
+
+        .day-slot.completed {
+            background: linear-gradient(135deg, #00F5A0, #00D9FF);
+            border-color: #00F5A0;
+            animation: successPulse 0.6s ease;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .day-slot.completed::before {
+            content: '✓';
+            font-size: 24px;
+            color: white;
+        }
+
+        /* WATER TRACKER */
+        .water-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .water-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #3A86FF, #00D9FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .water-visual {
+            width: 200px;
+            height: 250px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .water-bottle {
+            width: 100%;
+            height: 100%;
+            background: rgba(58, 134, 255, 0.1);
+            border: 3px solid #3A86FF;
+            border-radius: 20px 20px 60px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #00D9FF, #3A86FF);
+            transition: height 0.5s ease;
+            border-radius: 0 0 57px 57px;
+        }
+
+        .water-level::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: waterShimmer 2s linear infinite;
+        }
+
+        @keyframes waterShimmer {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        .water-glasses-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .glass-btn {
+            width: 60px;
+            height: 70px;
+            background: rgba(58, 134, 255, 0.1);
+            border: 2px solid rgba(58, 134, 255, 0.5);
+            border-radius: 0 0 25px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .glass-btn:hover {
+            transform: scale(1.1) rotate(-5deg);
+            border-color: #00D9FF;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.5);
+        }
+
+        .glass-btn.filled {
+            background: linear-gradient(180deg, #00D9FF, #3A86FF);
+            border-color: #00D9FF;
+        }
+
+        .glass-btn.filled::after {
+            content: '💧';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            animation: dropAnimation 0.5s ease;
+        }
+
+        @keyframes dropAnimation {
+            0% { transform: translate(-50%, -200%); opacity: 0; }
+            100% { transform: translate(-50%, -50%); opacity: 1; }
+        }
+
+        /* CALENDAR */
+        .calendar-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            transform: scale(1.1);
+            background: rgba(255, 0, 110, 0.1);
+            border-color: #FF006E;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #FF006E, #8338EC);
+            color: white;
+            animation: todayPulse 2s infinite;
+        }
+
+        @keyframes todayPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 0, 110, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(255, 0, 110, 0.8); }
+        }
+
+        /* DIET SECTION */
+        .diet-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .diet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .diet-day-card {
+            background: linear-gradient(135deg, rgba(251, 86, 7, 0.1), rgba(255, 190, 11, 0.1));
+            border: 1px solid rgba(251, 86, 7, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diet-day-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(251, 86, 7, 0.3);
+        }
+
+        .diet-day-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 190, 11, 0.1) 0%, transparent 70%);
+            animation: dietCardGlow 3s linear infinite;
+        }
+
+        @keyframes dietCardGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .diet-day-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8em;
+            color: #FFBE0B;
+            margin-bottom: 15px;
+        }
+
+        .meal-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+        }
+
+        .meal-icon {
+            font-size: 1.2em;
+        }
+
+        /* ACTION BUTTONS */
+        .action-btn {
+            background: linear-gradient(135deg, #FF006E, #8338EC);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+
+        .action-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.4);
+        }
+
+        /* FLOATING ACTION BUTTON */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00F5A0, #00D9FF);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0, 245, 160, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .fab:hover {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 15px 50px rgba(0, 245, 160, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+            
+            .stats-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .diet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HERO HEADER -->
+        <div class="hero-header">
+            <h1>POWER WOMAN 💪</h1>
+            <div class="power-quote">
+                <div class="quote-text" id="dailyQuote">
+                    "Non aspettare che le opportunità arrivino. Creale."
+                </div>
+                <div class="quote-author" id="quoteAuthor">- Madame C.J. Walker</div>
+            </div>
+        </div>
+
+        <!-- STATISTICS DASHBOARD -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-title">
+                    <span>🔥</span> Settimana Corrente
+                </div>
+                <div class="stat-value" id="weekNumber">1</div>
+                <div class="stat-label">del tuo viaggio</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-title">
+                    <span>⚡</span> Completamento Totale
+                </div>
+                <div class="stat-value" id="totalCompletion">0%</div>
+                <div class="stat-label">Obiettivi Raggiunti</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-title">
+                    <span>💎</span> Streak Attuale
+                </div>
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Giorni Consecutivi</div>
+            </div>
+        </div>
+
+        <!-- WEEKLY OBJECTIVES TRACKER -->
+        <div class="objectives-container">
+            <div class="objectives-header">
+                <div class="objectives-title">OBIETTIVI SETTIMANALI</div>
+                <div class="week-progress">
+                    <div class="circular-progress">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"></circle>
+                            <circle id="progressCircle" cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="8" 
+                                    stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round"></circle>
+                            <defs>
+                                <linearGradient id="gradient">
+                                    <stop offset="0%" stop-color="#FF006E"/>
+                                    <stop offset="100%" stop-color="#8338EC"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="progress-text" id="weeklyProgress">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-tracker">
+                <!-- Yoga Face -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div class="activity-name">
+                            <span class="activity-icon">🧘‍♀️</span>
+                            YOGA FACE
+                        </div>
+                        <div class="activity-stats">
+                            <span class="activity-counter" id="yogaCounter">0</span>
+                            <span class="activity-goal">/ 6 SESSIONI</span>
+                        </div>
+                    </div>
+                    <div class="activity-progress-bar">
+                        <div class="activity-progress-fill" id="yogaProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="activity-days" id="yogaDays">
+                        <!-- Days will be generated -->
+                    </div>
+                </div>
+
+                <!-- Nuoto -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div class="activity-name">
+                            <span class="activity-icon">🏊‍♀️</span>
+                            NUOTO
+                        </div>
+                        <div class="activity-stats">
+                            <span class="activity-counter" id="swimCounter">0</span>
+                            <span class="activity-goal">/ 2 SESSIONI</span>
+                        </div>
+                    </div>
+                    <div class="activity-progress-bar">
+                        <div class="activity-progress-fill" id="swimProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="activity-days" id="swimDays">
+                        <!-- Days will be generated -->
+                    </div>
+                </div>
+
+                <!-- Bike -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div class="activity-name">
+                            <span class="activity-icon">🚴‍♀️</span>
+                            BIKE
+                        </div>
+                        <div class="activity-stats">
+                            <span class="activity-counter" id="bikeCounter">0</span>
+                            <span class="activity-goal">/ 1 SESSIONE</span>
+                        </div>
+                    </div>
+                    <div class="activity-progress-bar">
+                        <div class="activity-progress-fill" id="bikeProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="activity-days" id="bikeDays">
+                        <!-- Days will be generated -->
+                    </div>
+                </div>
+
+                <!-- Zumba/Cardio -->
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <div class="activity-name">
+                            <span class="activity-icon">💃</span>
+                            ZUMBA/CARDIO
+                        </div>
+                        <div class="activity-stats">
+                            <span class="activity-counter" id="cardioCounter">0</span>
+                            <span class="activity-goal">/ 2 SESSIONI</span>
+                        </div>
+                    </div>
+                    <div class="activity-progress-bar">
+                        <div class="activity-progress-fill" id="cardioProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="activity-days" id="cardioDays">
+                        <!-- Days will be generated -->
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="action-btn" onclick="startNewWeek()">🚀 NUOVA SETTIMANA</button>
+            </div>
+        </div>
+
+        <!-- WATER TRACKER -->
+        <div class="water-section">
+            <div class="water-title">💧 IDRATAZIONE QUOTIDIANA</div>
+            <div class="water-visual">
+                <div class="water-bottle">
+                    <div class="water-level" id="waterLevel" style="height: 0%"></div>
+                </div>
+            </div>
+            <div style="font-size: 1.5em; margin-bottom: 20px;">
+                <span id="waterCount">0</span> / 8 BICCHIERI
+            </div>
+            <div class="water-glasses-grid" id="waterGlasses">
+                <!-- Glasses will be generated -->
+            </div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="calendar-section">
+            <div class="objectives-title" style="text-align: center; margin-bottom: 20px;">📅 CALENDARIO</div>
+            <div id="currentMonth" style="text-align: center; font-size: 1.5em; margin-bottom: 20px;"></div>
+            <div class="calendar-grid" id="calendar">
+                <!-- Calendar will be generated -->
+            </div>
+        </div>
+
+        <!-- DIET SECTION -->
+        <div class="diet-container">
+            <div class="objectives-title" style="text-align: center; margin-bottom: 30px;">🥗 PIANO NUTRIZIONALE</div>
+            <div class="diet-grid" id="dietGrid">
+                <!-- Diet cards will be generated -->
+            </div>
+        </div>
+
+        <!-- FAB -->
+        <div class="fab" onclick="showStats()">📊</div>
+    </div>
+
+    <!-- Particles -->
+    <script>
+        // Create floating particles
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+            particle.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+            document.body.appendChild(particle);
+        }
+
+        // Data structure
+        let appData = {
+            activities: {
+                yoga: { goal: 6, completed: [], days: [] },
+                swim: { goal: 2, completed: [], days: [] },
+                bike: { goal: 1, completed: [], days: [] },
+                cardio: { goal: 2, completed: [], days: [] }
+            },
+            water: 0,
+            weekNumber: 1,
+            streak: 0,
+            lastActivity: null
+        };
+
+        // Powerful quotes
+        const quotes = [
+            { text: "Non aspettare che le opportunità arrivino. Creale.", author: "Madame C.J. Walker" },
+            { text: "Il successo non è quanto in alto sei arrivata, ma come fai la differenza.", author: "Michelle Obama" },
+            { text: "La forza cresce nei momenti in cui pensi di non farcela ma continui comunque.", author: "Beyoncé" },
+            { text: "Sii la donna che quando i tuoi piedi toccano il pavimento ogni mattina, il diavolo dice 'Oh merda, è sveglia!'", author: "Joanne Raptis" },
+            { text: "Una donna è come una bustina di tè: non sai mai quanto è forte finché non è in acqua calda.", author: "Eleanor Roosevelt" },
+            { text: "Non sono abbastanza brava non è una scusa. Fai pratica fino a diventarlo.", author: "Serena Williams" },
+            { text: "Il potere non ti viene dato. Devi prenderlo.", author: "Beyoncé" },
+            { text: "Non limitare le tue sfide. Sfida i tuoi limiti.", author: "Madonna" },
+            { text: "Sono forte, sono invincibile, sono donna.", author: "Helen Reddy" },
+            { text: "La questione non è chi mi lascerà fare, ma chi riuscirà a fermarmi.", author: "Ayn Rand" },
+            { text: "Sii te stessa, tutti gli altri sono già occupati.", author: "Coco Chanel" },
+            { text: "Una ragazza dovrebbe essere due cose: chi e cosa vuole.", author: "Coco Chanel" },
+            { text: "Il modo più efficace per farlo è farlo.", author: "Amelia Earhart" },
+            { text: "Non aspettare il momento perfetto. Prendi il momento e rendilo perfetto.", author: "Zoey Sayward" },
+            { text: "La tua unica limitazione è quella che ti poni nella mente.", author: "Napoleon Hill" }
+        ];
+
+        // Diet data
+        const dietPlan = {
+            "Lunedì": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Porridge con avena, latte di soia, semi di chia, mirtilli" },
+                    { icon: "🍎", name: "Spuntino", food: "Mela + 10 mandorle" },
+                    { icon: "🍽️", name: "Pranzo", food: "Quinoa con ceci, rucola, cetrioli, pomodorini" },
+                    { icon: "🥜", name: "Merenda", food: "Hummus con carote crude" },
+                    { icon: "🍲", name: "Cena", food: "Salmone al forno con zucchine grigliate" }
+                ]
+            },
+            "Martedì": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Omelette con spinaci + pane integrale" },
+                    { icon: "🍎", name: "Spuntino", food: "Pera + semi di zucca" },
+                    { icon: "🍽️", name: "Pranzo", food: "Petto di pollo con spinaci, pomodori, avocado" },
+                    { icon: "🥜", name: "Merenda", food: "Yogurt di soia con semi di lino" },
+                    { icon: "🍲", name: "Cena", food: "Zuppa di lenticchie con verdure" }
+                ]
+            },
+            "Mercoledì": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Smoothie proteico con avena e spinaci" },
+                    { icon: "🍎", name: "Spuntino", food: "Arancia + 10 noci" },
+                    { icon: "🍽️", name: "Pranzo", food: "Insalata di tonno con fagioli cannellini" },
+                    { icon: "🥜", name: "Merenda", food: "Sedano con burro di arachidi" },
+                    { icon: "🍲", name: "Cena", food: "Tofu alla piastra con broccoli e riso" }
+                ]
+            },
+            "Giovedì": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Pancakes d'avena con frutti rossi" },
+                    { icon: "🍎", name: "Spuntino", food: "Mela + semi di girasole" },
+                    { icon: "🍽️", name: "Pranzo", food: "Insalata con pollo, ceci, semi di sesamo" },
+                    { icon: "🥜", name: "Merenda", food: "Yogurt vegetale + banana" },
+                    { icon: "🍲", name: "Cena", food: "Orata al cartoccio con verdure e couscous" }
+                ]
+            },
+            "Venerdì": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Overnight oats con mandorle e fragole" },
+                    { icon: "🍎", name: "Spuntino", food: "Kiwi + 10 mandorle" },
+                    { icon: "🍽️", name: "Pranzo", food: "Tempeh saltato con peperoni e riso" },
+                    { icon: "🥜", name: "Merenda", food: "Carote + hummus" },
+                    { icon: "🍲", name: "Cena", food: "Sgombro con spinaci e patata dolce" }
+                ]
+            },
+            "Sabato": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Uova strapazzate con pomodori" },
+                    { icon: "🍎", name: "Spuntino", food: "Pera + semi di lino" },
+                    { icon: "🍽️", name: "Pranzo", food: "Quinoa con tofu e broccoli" },
+                    { icon: "🥜", name: "Merenda", food: "Yogurt vegetale + semi di chia" },
+                    { icon: "🍲", name: "Cena", food: "Salmone con cavolini e riso nero" }
+                ]
+            },
+            "Domenica": {
+                meals: [
+                    { icon: "☕", name: "Colazione", food: "Smoothie bowl con frutti di bosco" },
+                    { icon: "🍎", name: "Spuntino", food: "Mela + 10 noci" },
+                    { icon: "🍽️", name: "Pranzo", food: "Tacchino con ceci e avocado" },
+                    { icon: "🥜", name: "Merenda", food: "Hummus con sedano" },
+                    { icon: "🍲", name: "Cena", food: "Zuppa di legumi misti con pane integrale" }
+                ]
+            }
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            initializeActivities();
+            initializeWater();
+            initializeCalendar();
+            initializeDiet();
+            updateQuote();
+            updateStats();
+            checkDailyReset();
+        });
+
+        function initializeActivities() {
+            const days = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB', 'DOM'];
+            
+            ['yoga', 'swim', 'bike', 'cardio'].forEach(activity => {
+                const container = document.getElementById(`${activity}Days`);
+                container.innerHTML = '';
+                
+                days.forEach((day, index) => {
+                    const daySlot = document.createElement('div');
+                    daySlot.className = 'day-slot';
+                    daySlot.textContent = day;
+                    daySlot.onclick = () => toggleActivity(activity, index);
+                    
+                    if (appData.activities[activity].days.includes(index)) {
+                        daySlot.classList.add('completed');
+                    }
+                    
+                    container.appendChild(daySlot);
+                });
+                
+                updateActivityProgress(activity);
+            });
+        }
+
+        function toggleActivity(activity, dayIndex) {
+            const days = appData.activities[activity].days;
+            const index = days.indexOf(dayIndex);
+            
+            if (index > -1) {
+                days.splice(index, 1);
+            } else {
+                if (days.length < appData.activities[activity].goal) {
+                    days.push(dayIndex);
+                } else {
+                    alert(`Hai già raggiunto l'obiettivo di ${appData.activities[activity].goal} sessioni!`);
+                    return;
+                }
+            }
+            
+            appData.lastActivity = new Date();
+            saveData();
+            initializeActivities();
+            updateStats();
+        }
+
+        function updateActivityProgress(activity) {
+            const data = appData.activities[activity];
+            const completed = data.days.length;
+            const percentage = (completed / data.goal) * 100;
+            
+            document.getElementById(`${activity}Counter`).textContent = completed;
+            document.getElementById(`${activity}Progress`).style.width = `${percentage}%`;
+        }
+
+        function updateStats() {
+            // Calculate total completion
+            let totalGoal = 0;
+            let totalCompleted = 0;
+            
+            Object.values(appData.activities).forEach(activity => {
+                totalGoal += activity.goal;
+                totalCompleted += activity.days.length;
+            });
+            
+            const totalPercentage = Math.round((totalCompleted / totalGoal) * 100);
+            document.getElementById('totalCompletion').textContent = `${totalPercentage}%`;
+            
+            // Update weekly progress circle
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 54;
+            const offset = circumference - (totalPercentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            document.getElementById('weeklyProgress').textContent = `${totalPercentage}%`;
+            
+            // Update week number
+            const weeksSinceStart = Math.floor((Date.now() - new Date('2024-01-01').getTime()) / (7 * 24 * 60 * 60 * 1000)) + 1;
+            document.getElementById('weekNumber').textContent = appData.weekNumber;
+            
+            // Update streak
+            if (appData.lastActivity) {
+                const daysSince = Math.floor((Date.now() - new Date(appData.lastActivity).getTime()) / (24 * 60 * 60 * 1000));
+                if (daysSince === 0) {
+                    appData.streak = Math.max(appData.streak, 1);
+                } else if (daysSince === 1) {
+                    appData.streak++;
+                } else {
+                    appData.streak = 0;
+                }
+            }
+            document.getElementById('currentStreak').textContent = appData.streak;
+        }
+
+        function initializeWater() {
+            const container = document.getElementById('waterGlasses');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 8; i++) {
+                const glass = document.createElement('div');
+                glass.className = 'glass-btn';
+                if (i < appData.water) {
+                    glass.classList.add('filled');
+                }
+                glass.onclick = () => toggleWater(i);
+                container.appendChild(glass);
+            }
+            
+            updateWaterLevel();
+        }
+
+        function toggleWater(index) {
+            if (index < appData.water) {
+                appData.water = index;
+            } else {
+                appData.water = index + 1;
+            }
+            
+            saveData();
+            initializeWater();
+        }
+
+        function updateWaterLevel() {
+            const percentage = (appData.water / 8) * 100;
+            document.getElementById('waterLevel').style.height = `${percentage}%`;
+            document.getElementById('waterCount').textContent = appData.water;
+        }
+
+        function initializeCalendar() {
+            const calendar = document.getElementById('calendar');
+            const monthElement = document.getElementById('currentMonth');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+            
+            const monthNames = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+                              "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+            const dayNames = ["DOM", "LUN", "MAR", "MER", "GIO", "VEN", "SAB"];
+            
+            monthElement.textContent = `${monthNames[month]} ${year}`;
+            calendar.innerHTML = '';
+            
+            // Add day headers
+            dayNames.forEach(day => {
+                const header = document.createElement('div');
+                header.style.textAlign = 'center';
+                header.style.fontWeight = 'bold';
+                header.style.color = '#8338EC';
+                header.textContent = day;
+                calendar.appendChild(header);
+            });
+            
+            // Get first day and days in month
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Add empty cells
+            for (let i = 0; i < firstDay; i++) {
+                calendar.appendChild(document.createElement('div'));
+            }
+            
+            // Add days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                if (day === today) {
+                    dayElement.classList.add('today');
+                }
+                dayElement.textContent = day;
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        function initializeDiet() {
+            const container = document.getElementById('dietGrid');
+            container.innerHTML = '';
+            
+            Object.keys(dietPlan).forEach(day => {
+                const card = document.createElement('div');
+                card.className = 'diet-day-card';
+                
+                let html = `<div class="diet-day-title">${day}</div>`;
+                dietPlan[day].meals.forEach(meal => {
+                    html += `
+                        <div class="meal-item">
+                            <span class="meal-icon">${meal.icon}</span>
+                            <div>
+                                <strong>${meal.name}:</strong> ${meal.food}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        function updateQuote() {
+            const today = new Date().toDateString();
+            const lastQuoteDate = localStorage.getItem('lastQuoteDate');
+            let quoteIndex = parseInt(localStorage.getItem('quoteIndex') || '0');
+            
+            if (lastQuoteDate !== today) {
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+                localStorage.setItem('lastQuoteDate', today);
+                localStorage.setItem('quoteIndex', quoteIndex);
+            }
+            
+            const quote = quotes[quoteIndex];
+            document.getElementById('dailyQuote').textContent = quote.text;
+            document.getElementById('quoteAuthor').textContent = `- ${quote.author}`;
+        }
+
+        function startNewWeek() {
+            if (confirm('Vuoi iniziare una nuova settimana? I progressi attuali saranno salvati.')) {
+                // Save current week data
+                const weekData = JSON.parse(localStorage.getItem('weekHistory') || '[]');
+                weekData.push({
+                    week: appData.weekNumber,
+                    data: JSON.parse(JSON.stringify(appData)),
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('weekHistory', JSON.stringify(weekData));
+                
+                // Reset activities
+                Object.keys(appData.activities).forEach(activity => {
+                    appData.activities[activity].days = [];
+                });
+                
+                appData.weekNumber++;
+                
+                saveData();
+                initializeActivities();
+                updateStats();
+            }
+        }
+
+        function showStats() {
+            const stats = `
+📊 STATISTICHE DETTAGLIATE
+━━━━━━━━━━━━━━━━━━
+Settimana: ${appData.weekNumber}
+Completamento: ${document.getElementById('totalCompletion').textContent}
+Streak: ${appData.streak} giorni
+━━━━━━━━━━━━━━━━━━
+ATTIVITÀ:
+🧘‍♀️ Yoga: ${appData.activities.yoga.days.length}/6
+🏊‍♀️ Nuoto: ${appData.activities.swim.days.length}/2
+🚴‍♀️ Bike: ${appData.activities.bike.days.length}/1
+💃 Cardio: ${appData.activities.cardio.days.length}/2
+━━━━━━━━━━━━━━━━━━
+💧 Acqua oggi: ${appData.water}/8
+            `;
+            alert(stats);
+        }
+
+        function checkDailyReset() {
+            const today = new Date().toDateString();
+            const lastReset = localStorage.getItem('lastWaterReset');
+            
+            if (lastReset !== today) {
+                appData.water = 0;
+                localStorage.setItem('lastWaterReset', today);
+                saveData();
+                initializeWater();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('powerWomanData', JSON.stringify(appData));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('powerWomanData');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+    </script>
+</body>
+</html>
