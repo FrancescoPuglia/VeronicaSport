@@ -325,7 +325,7 @@
         }
 
         .calendar-header {
-            display: flex;
+            display: ँflex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px;
@@ -1173,7 +1173,9 @@
                 halfGoals: false,
                 allGoals: false
             },
-            calendarData: {}
+            calendarData: {},
+            // >>> STATO ACQUA (AGGIUNTO)
+            water: 0
         };
 
         // Initialize everything
@@ -1187,7 +1189,13 @@
             initializeAchievements();
             updateAllStats();
             checkDailyReset();
-            
+
+            // >>> INIZIALIZZAZIONE ACQUA (AGGIUNTO)
+            initializeWater();
+            checkWaterReset();
+            // opzionale: se la pagina resta aperta oltre la mezzanotte
+            setInterval(checkWaterReset, 60 * 1000);
+
             // Update clock every second
             setInterval(updateClock, 1000);
         });
@@ -1673,6 +1681,87 @@ ${Object.keys(appData.activities).map(id => {
             }
         }
 
+        /* =========================
+           WATER TRACKER — GODDESS ULTIMATE (AGGIUNTO)
+           Usa gli stessi ID già presenti nell'HTML:
+           #waterGlasses, #waterLevel, #waterCount
+        ========================= */
+        function initializeWater() {
+            const container = document.getElementById('waterGlasses');
+            if (!container) return;
+
+            // fallback se apri dati vecchi senza la prop water
+            if (typeof appData.water !== 'number') appData.water = 0;
+
+            container.innerHTML = '';
+
+            for (let i = 0; i < 8; i++) {
+                const glass = document.createElement('div');
+                // stile inline per restare indipendenti dal CSS esistente
+                glass.style.width = '70px';
+                glass.style.height = '80px';
+                glass.style.background = i < appData.water ? 'linear-gradient(180deg, #00D9FF, #3A86FF)' : 'rgba(58, 134, 255, 0.1)';
+                glass.style.border = '3px solid ' + (i < appData.water ? '#00D9FF' : 'rgba(58, 134, 255, 0.5)');
+                glass.style.borderRadius = '0 0 30px 30px';
+                glass.style.cursor = 'pointer';
+                glass.style.transition = 'all 0.3s ease';
+                glass.style.position = 'relative';
+                glass.style.display = 'flex';
+                glass.style.alignItems = 'center';
+                glass.style.justifyContent = 'center';
+
+                if (i < appData.water) {
+                    glass.innerHTML = '💧';
+                    glass.style.fontSize = '30px';
+                }
+
+                glass.onmouseover = () => {
+                    glass.style.transform = 'scale(1.1) rotate(-5deg)';
+                    glass.style.boxShadow = '0 10px 30px rgba(0, 217, 255, 0.5)';
+                };
+                glass.onmouseout = () => {
+                    glass.style.transform = '';
+                    glass.style.boxShadow = '';
+                };
+
+                glass.onclick = () => toggleWater(i);
+                container.appendChild(glass);
+            }
+
+            updateWaterLevel();
+        }
+
+        function toggleWater(index) {
+            // Comportamento: clic su pieno riduce, su vuoto riempie fino a lì
+            if (index < appData.water) {
+                appData.water = index;
+            } else {
+                appData.water = index + 1;
+            }
+            saveData();
+            initializeWater();
+        }
+
+        function updateWaterLevel() {
+            const percentage = (appData.water / 8) * 100;
+            const levelEl = document.getElementById('waterLevel');
+            const countEl = document.getElementById('waterCount');
+            if (levelEl) levelEl.style.height = `${percentage}%`;
+            if (countEl) countEl.textContent = appData.water;
+        }
+
+        function checkWaterReset() {
+            const today = new Date().toDateString();
+            const lastReset = localStorage.getItem('lastWaterReset');
+            if (lastReset !== today) {
+                appData.water = 0;
+                localStorage.setItem('lastWaterReset', today);
+                saveData();
+                initializeWater();
+            }
+        }
+        /* ========================= */
+
         function saveData() {
             localStorage.setItem('goddessUltimateData', JSON.stringify(appData));
         }
@@ -1681,8 +1770,11 @@ ${Object.keys(appData.activities).map(id => {
             const saved = localStorage.getItem('goddessUltimateData');
             if (saved) {
                 appData = JSON.parse(saved);
+                // assicurati che la prop water esista
+                if (typeof appData.water !== 'number') appData.water = 0;
             }
         }
     </script>
 </body>
 </html>
+
